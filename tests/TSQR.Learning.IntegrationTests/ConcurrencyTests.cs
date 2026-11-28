@@ -33,7 +33,7 @@ public sealed class ConcurrencyTests(PostgresFixture fixture)
             $"api/cards/{cardId}/reviews", new RecordReviewRequest("hello", 3, true));
 
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
-        Assert.EndsWith("json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.Equal("Cards", problem.RootElement.GetProperty("entity").GetString());
 
