@@ -68,6 +68,17 @@ Prerequisites: the .NET 10 SDK and PostgreSQL 16. A restore needs the `GITHUB_PA
 
 To run the service with the other services, use the full stack in `tsqr-deploy` (`cd tsqr-deploy && ./up.sh`).
 
+## Integration tests
+
+The project `tests/TSQR.Learning.IntegrationTests` starts the WebApi in memory with a real PostgreSQL 16 container (Testcontainers). Docker must run on your computer.
+
+- To run only the integration tests: `dotnet test --filter "FullyQualifiedName~Integration"`.
+- To run only the unit tests: `dotnet test --filter "FullyQualifiedName!~Integration"`.
+
+The fixture applies the schema in `tests/TSQR.Learning.IntegrationTests/Schema/30-learning.sql`. This file is a copy of `tsqr-deploy/infra/30-learning.sql`. If the schema in `tsqr-deploy` changes, update the copy. To use the script from a `tsqr-deploy` checkout, set the variable `TSQR_DEPLOY_INFRA_DIR` to its `infra` folder.
+
+The service has no permission policy. The tests check the sign-in, the `community_id` claim, the `sub` claim and card ownership.
+
 ## Not in this version
 
 - Reflection, elaboration prompts, mnemonics and pretests.
