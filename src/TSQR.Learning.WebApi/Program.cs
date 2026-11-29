@@ -1,11 +1,14 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using TSQR.Common.Events;
 using TSQR.Common.WebApi;
 using TSQR.Learning.Application;
 using TSQR.Learning.Infrastructure.Dapper;
 using TSQR.Learning.Infrastructure.Dapper.Repositories;
+using TSQR.Learning.WebApi;
 using TSQR.Learning.WebApi.Controllers.Dtos;
 using TSQR.Learning.WebApi.Queries;
 
@@ -34,6 +37,9 @@ builder.AddTsqrApiDefaults(options =>
         authorization.FallbackPolicy = learnerPolicy;
     };
 });
+
+builder.Services.RemoveAll<IExceptionHandler>();
+builder.Services.AddExceptionHandler<ProblemJsonExceptionHandler>();
 
 var connectionString =
     builder.Configuration.GetConnectionString("DefaultConnection")
