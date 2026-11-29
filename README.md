@@ -79,6 +79,17 @@ The fixture applies the schema in `tests/TSQR.Learning.IntegrationTests/Schema/3
 
 The service has no permission policy. The tests check the sign-in, the `community_id` claim, the `sub` claim and card ownership.
 
+## End-to-end tests
+
+The project `tests/TSQR.Learning.E2E` holds Reqnroll (Gherkin) scenarios. They call the Learning service through the gateway.
+
+1. Start the stack with `tsqr-deploy/e2e/stack-up.sh`. The service runs from this checkout and the other services run from `develop`.
+2. Export the `BISHOP_ENV` lines that the script prints.
+3. Run the scenarios: `dotnet test tests/TSQR.Learning.E2E --filter Category=e2e`.
+4. Stop the stack with `tsqr-deploy/e2e/stack-down.sh`.
+
+The filter `Category!=e2e` skips these scenarios, so the unit test run does not need the stack. The tag `@known-defect` marks a scenario that fails because of a product defect.
+
 ## Not in this version
 
 - Reflection, elaboration prompts, mnemonics and pretests.
