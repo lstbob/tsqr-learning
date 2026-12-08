@@ -9,6 +9,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\TSQR.Learning.Domain\TSQR.Learning.Domain.csproj" />
-    <PackageReference Include="TSQR.Common" Version="1.5.0" />
+    <PackageReference Include="TSQR.Common" Version="1.6.0" />
   </ItemGroup>
 </Project>
